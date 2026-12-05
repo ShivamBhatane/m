@@ -1,0 +1,36 @@
+problem: To access the device camera by requesting the appropriate permission using Expo Camera.
+
+code:
+
+import React, { useState } from 'react';
+import { View, Text, Button, StyleSheet } from 'react-native';
+import { CameraView, useCameraPermissions } from 'expo-camera';
+
+export default function Practical17() {
+  const [permission, requestPermission] = useCameraPermissions();
+
+  if (!permission) {
+    return <View style={styles.container}><Text>Checking camera permission...</Text></View>;
+  }
+
+  return (
+    <View style={styles.container}>
+      <Text style={styles.heading}>Camera Permission</Text>
+      <Text style={styles.message}>
+        {permission.granted
+          ? 'Camera permission has been granted.'
+          : 'Camera permission is required to use the camera.'}
+      </Text>
+      {!permission.granted && (
+        <Button title="Grant Camera Permission" onPress={requestPermission} />
+      )}
+      {permission.granted && <Text style={styles.success}>You can now use the camera.</Text>}
+    </View>
+  );
+}
+const styles = StyleSheet.create({
+  container: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 22 },
+  heading: { fontSize: 23, fontWeight: 'bold', marginBottom: 18 },
+  message: { textAlign: 'center', marginBottom: 18, fontSize: 16 },
+  success: { color: 'green', fontSize: 17 },
+});
