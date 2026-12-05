@@ -1,0 +1,36 @@
+problem:  To implement screen navigation using React Navigation and a Bottom Tab Navigator.
+
+code:
+
+import React from 'react';
+import { View, Text, StyleSheet } from 'react-native';
+import { NavigationContainer } from '@react-navigation/native';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+
+const Tab = createBottomTabNavigator();
+
+function HomeScreen() {
+  return <View style={styles.screen}><Text style={styles.title}>Home Screen</Text><Text>Welcome to the student application.</Text></View>;
+}
+function ProfileScreen() {
+  return <View style={styles.screen}><Text style={styles.title}>Profile Screen</Text><Text>Name: Aarav Sharma</Text><Text>Course: Computer Science</Text></View>;
+}
+function SettingsScreen() {
+  return <View style={styles.screen}><Text style={styles.title}>Settings Screen</Text><Text>Application settings appear here.</Text></View>;
+}
+
+export default function Practical07() {
+  return (
+    <NavigationContainer>
+      <Tab.Navigator>
+        <Tab.Screen name="Home" component={HomeScreen} />
+        <Tab.Screen name="Profile" component={ProfileScreen} />
+        <Tab.Screen name="Settings" component={SettingsScreen} />
+      </Tab.Navigator>
+    </NavigationContainer>
+  );
+}
+const styles = StyleSheet.create({
+  screen: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 20 },
+  title: { fontSize: 24, fontWeight: 'bold', marginBottom: 12 },
+});
