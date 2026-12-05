@@ -1,0 +1,49 @@
+problem: To fetch API data and implement loading and error handling while displaying the results.
+
+code:
+import React, { useEffect, useState } from 'react';
+import { View, Text, FlatList, ActivityIndicator, Button, StyleSheet } from 'react-native';
+
+export default function Practical14() {
+  const [posts, setPosts] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+
+  const fetchPosts = async () => {
+    try {
+      setLoading(true);
+      setError('');
+      const response = await fetch('https://jsonplaceholder.typicode.com/posts');
+      if (!response.ok) throw new Error(`Server error: ${response.status}`);
+      const data = await response.json();
+      setPosts(data.slice(0, 10));
+    } catch (err) {
+      setError('Unable to fetch posts. Check your internet connection and try again.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => { fetchPosts(); }, []);
+
+  return (
+    <View style={styles.container}>
+      <Text style={styles.heading}>Posts with Loading and Error Handling</Text>
+      <Button title="Reload Posts" onPress={fetchPosts} />
+      {loading ? <ActivityIndicator size="large" style={{ margin: 20 }} /> :
+        error ? <Text style={styles.error}>{error}</Text> :
+        <FlatList
+          data={posts}
+          keyExtractor={item => item.id.toString()}
+          renderItem={({ item }) => <Text style={styles.item}>{item.id}. {item.title}</Text>}
+        />
+      }
+    </View>
+  );
+}
+const styles = StyleSheet.create({
+  container: { flex: 1, padding: 16 },
+  heading: { fontSize: 21, fontWeight: 'bold', marginBottom: 14 },
+  error: { color: 'red', marginTop: 20 },
+  item: { paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: '#ddd' },
+});
