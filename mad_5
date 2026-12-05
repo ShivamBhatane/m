@@ -1,0 +1,28 @@
+problem statement:  To develop a dynamic course list using ScrollView and JavaScript array methods.
+
+code:
+import React from 'react';
+import { View, Text, ScrollView, StyleSheet } from 'react-native';
+
+const courses = ['Mathematics', 'Computer Networks', 'Database Management', 'Operating Systems', 'Web Development'];
+
+export default function Practical05() {
+  return (
+    <View style={styles.container}>
+      <Text style={styles.heading}>Available Courses</Text>
+      <ScrollView>
+        {courses.map((course, index) => (
+          <View key={course} style={styles.course}>
+            <Text style={styles.courseText}>{index + 1}. {course}</Text>
+          </View>
+        ))}
+      </ScrollView>
+    </View>
+  );
+}
+const styles = StyleSheet.create({
+  container: { flex: 1, padding: 20 },
+  heading: { fontSize: 23, fontWeight: 'bold', marginBottom: 16 },
+  course: { padding: 18, backgroundColor: '#dbeafe', borderRadius: 8, marginBottom: 10 },
+  courseText: { fontSize: 17 },
+});
