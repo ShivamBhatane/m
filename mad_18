@@ -1,0 +1,50 @@
+problem: To capture a photograph using the device camera and display the captured image in the application.
+
+code:
+import React, { useRef, useState } from 'react';
+import { View, Text, Button, Image, StyleSheet } from 'react-native';
+import { CameraView, useCameraPermissions } from 'expo-camera';
+
+export default function Practical18() {
+  const [permission, requestPermission] = useCameraPermissions();
+  const [photoUri, setPhotoUri] = useState(null);
+  const cameraRef = useRef(null);
+
+  if (!permission) {
+    return <View style={styles.container}><Text>Checking camera permission...</Text></View>;
+  }
+
+  if (!permission.granted) {
+    return (
+      <View style={styles.container}>
+        <Text style={styles.heading}>Camera Access Required</Text>
+        <Button title="Grant Camera Permission" onPress={requestPermission} />
+      </View>
+    );
+  }
+
+  const takePicture = async () => {
+    if (!cameraRef.current) return;
+    const photo = await cameraRef.current.takePictureAsync();
+    setPhotoUri(photo.uri);
+  };
+
+  return (
+    <View style={styles.container}>
+      <Text style={styles.heading}>Capture a Photograph</Text>
+      <CameraView ref={cameraRef} style={styles.camera} facing="back" />
+      <View style={styles.buttonRow}>
+        <Button title="Take Photo" onPress={takePicture} />
+        <Button title="Retake / Clear" color="red" onPress={() => setPhotoUri(null)} />
+      </View>
+      {photoUri && <Image source={{ uri: photoUri }} style={styles.preview} />}
+    </View>
+  );
+}
+const styles = StyleSheet.create({
+  container: { flex: 1, padding: 14, alignItems: 'center' },
+  heading: { fontSize: 22, fontWeight: 'bold', marginBottom: 12 },
+  camera: { width: '100%', height: 300, borderRadius: 10, overflow: 'hidden' },
+  buttonRow: { flexDirection: 'row', gap: 16, marginVertical: 14 },
+  preview: { width: 150, height: 150, borderRadius: 10, marginTop: 8 },
+});
