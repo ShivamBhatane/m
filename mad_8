@@ -1,0 +1,42 @@
+problem: To develop a mobile application with two screens and navigate between them using React Navigation.
+
+code:
+
+import React from 'react';
+import { View, Text, Button, StyleSheet } from 'react-native';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+
+const Stack = createNativeStackNavigator();
+
+function FirstScreen({ navigation }) {
+  return (
+    <View style={styles.screen}>
+      <Text style={styles.title}>First Screen</Text>
+      <Button title="Go to Second Screen" onPress={() => navigation.navigate('Second')} />
+    </View>
+  );
+}
+function SecondScreen({ navigation }) {
+  return (
+    <View style={styles.screen}>
+      <Text style={styles.title}>Second Screen</Text>
+      <Button title="Go Back" onPress={() => navigation.goBack()} />
+    </View>
+  );
+}
+
+export default function Practical08() {
+  return (
+    <NavigationContainer>
+      <Stack.Navigator>
+        <Stack.Screen name="First" component={FirstScreen} />
+        <Stack.Screen name="Second" component={SecondScreen} />
+      </Stack.Navigator>
+    </NavigationContainer>
+  );
+}
+const styles = StyleSheet.create({
+  screen: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 20 },
+  title: { fontSize: 24, fontWeight: 'bold', marginBottom: 20 },
+});
