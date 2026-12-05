@@ -1,0 +1,33 @@
+Problem Statement: To create a reusable React Native component and pass student information using props.
+
+code:
+import React from 'react';
+import { View, Text, StyleSheet } from 'react-native';
+
+// Reusable component: receives student information through props.
+function StudentCard({ name, rollNo, course }) {
+  return (
+    <View style={styles.card}>
+      <Text style={styles.name}>{name}</Text>
+      <Text>Roll Number: {rollNo}</Text>
+      <Text>Course: {course}</Text>
+    </View>
+  );
+}
+
+export default function Practical02() {
+  return (
+    <View style={styles.container}>
+      <Text style={styles.heading}>Student Details</Text>
+      <StudentCard name="Aarav Sharma" rollNo="101" course="Computer Science" />
+      <StudentCard name="Priya Patil" rollNo="102" course="Information Technology" />
+      <StudentCard name="Rahul Verma" rollNo="103" course="Mechanical Engineering" />
+    </View>
+  );
+}
+const styles = StyleSheet.create({
+  container: { flex: 1, padding: 20 },
+  heading: { fontSize: 23, fontWeight: 'bold', marginBottom: 15 },
+  card: { backgroundColor: '#e0f2fe', padding: 16, borderRadius: 10, marginBottom: 12 },
+  name: { fontSize: 18, fontWeight: 'bold', marginBottom: 6 },
+});
