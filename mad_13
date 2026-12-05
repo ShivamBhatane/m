@@ -1,0 +1,41 @@
+problem: To fetch posts from a public REST API and display their titles in a FlatList
+
+code:
+import React, { useEffect, useState } from 'react';
+import { View, Text, FlatList, ActivityIndicator, StyleSheet } from 'react-native';
+
+export default function Practical13() {
+  const [posts, setPosts] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetch('https://jsonplaceholder.typicode.com/posts')
+      .then(response => response.json())
+      .then(data => setPosts(data))
+      .catch(error => console.log(error))
+      .finally(() => setLoading(false));
+  }, []);
+
+  return (
+    <View style={styles.container}>
+      <Text style={styles.heading}>Post Titles</Text>
+      {loading ? <ActivityIndicator size="large" /> : (
+        <FlatList
+          data={posts}
+          keyExtractor={item => item.id.toString()}
+          renderItem={({ item }) => (
+            <View style={styles.item}>
+              <Text style={styles.title}>{item.id}. {item.title}</Text>
+            </View>
+          )}
+        />
+      )}
+    </View>
+  );
+}
+const styles = StyleSheet.create({
+  container: { flex: 1, padding: 16 },
+  heading: { fontSize: 23, fontWeight: 'bold', marginBottom: 12 },
+  item: { padding: 12, borderBottomWidth: 1, borderBottomColor: '#cbd5e1' },
+  title: { fontSize: 15 },
+});
