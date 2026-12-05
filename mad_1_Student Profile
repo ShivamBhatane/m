@@ -1,0 +1,46 @@
+1. To develop a Student Profile screen using React Native components such as View, Text, and Image.
+
+code:
+
+import React from 'react';
+import { StyleSheet, Text, View, Image } from 'react-native';
+export default function App() {
+  return (
+    // The View component acts as the main wrapper for the screen
+    <View style={styles.container}>
+      {/* The Image component fetching a graphic via a secure web URI */}
+      <Image
+        source={{ uri: 'https://reactnative.dev/img/tiny_logo.png' }}
+        style={styles.logo}
+      />
+      {/* Text components displaying the required welcome messages */}
+      <Text style={styles.title}>Welcome to React Native!</Text>
+      <Text style={styles.subtitle}>Lab 1: Complete Setup & Execution</Text>
+    </View>
+  );
+}
+// The StyleSheet isolates our design logic from our structural logic
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,                   // Instructs the View to fill the entire screen
+    backgroundColor: '#ffffff', 
+    alignItems: 'center',      // Centers all child elements horizontally
+    justifyContent: 'center',  // Centers all child elements vertically
+  },
+  logo: {
+    width: 150,
+    height: 150,
+    marginBottom: 30,          // Adds space between the image and the text below it
+  },
+  title: {
+    fontSize: 28,
+    fontWeight: 'bold',
+    color: '#1c1e21',
+  },
+  subtitle: {
+    fontSize: 18,
+    color: '#606770',
+    marginTop: 12,
+  }
+});
+
