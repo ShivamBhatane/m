@@ -1,0 +1,47 @@
+problem:  To retrieve JSON data from an API and display records using FlatList.
+
+code:
+
+import React, { useEffect, useState } from 'react';
+import { View, Text, FlatList, ActivityIndicator, StyleSheet } from 'react-native';
+
+export default function Practical10() {
+  const [users, setUsers] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetch('https://jsonplaceholder.typicode.com/users')
+      .then(response => {
+        if (!response.ok) throw new Error('Network response was not OK');
+        return response.json();
+      })
+      .then(data => setUsers(data))
+      .catch(error => console.log(error))
+      .finally(() => setLoading(false));
+  }, []);
+
+  return (
+    <View style={styles.container}>
+      <Text style={styles.heading}>Users List</Text>
+      {loading ? <ActivityIndicator size="large" /> : (
+        <FlatList
+          data={users}
+          keyExtractor={item => item.id.toString()}
+          renderItem={({ item }) => (
+            <View style={styles.card}>
+              <Text style={styles.name}>{item.name}</Text>
+              <Text>{item.email}</Text>
+              <Text>{item.address.city}</Text>
+            </View>
+          )}
+        />
+      )}
+    </View>
+  );
+}
+const styles = StyleSheet.create({
+  container: { flex: 1, padding: 18 },
+  heading: { fontSize: 23, fontWeight: 'bold', marginBottom: 14 },
+  card: { padding: 14, backgroundColor: '#e0f2fe', borderRadius: 8, marginBottom: 10 },
+  name: { fontWeight: 'bold', fontSize: 17, marginBottom: 4 },
+});
