@@ -1,0 +1,33 @@
+problem:  To retrieve previously stored user data from AsyncStorage and display it in the application.
+
+code:
+
+import React, { useState } from 'react';
+import { View, Text, Button, StyleSheet } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
+export default function Practical16() {
+  const [storedData, setStoredData] = useState('');
+
+  const retrieveData = async () => {
+    try {
+      const value = await AsyncStorage.getItem('userPreference');
+      setStoredData(value || 'No saved preference found. Run Practical 15 first.');
+    } catch (error) {
+      setStoredData('Could not retrieve data.');
+    }
+  };
+
+  return (
+    <View style={styles.container}>
+      <Text style={styles.heading}>Retrieve Stored Preference</Text>
+      <Button title="Load Saved Data" onPress={retrieveData} />
+      <Text style={styles.result}>{storedData}</Text>
+    </View>
+  );
+}
+const styles = StyleSheet.create({
+  container: { flex: 1, justifyContent: 'center', padding: 22 },
+  heading: { fontSize: 23, fontWeight: 'bold', marginBottom: 18 },
+  result: { fontSize: 18, marginTop: 20, color: '#0f766e' },
+});
