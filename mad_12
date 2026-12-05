@@ -1,0 +1,32 @@
+problem:  To create an animated user interface with a button that triggers or replays an animation.
+
+code:
+
+import React, { useRef } from 'react';
+import { View, Text, Animated, Button, StyleSheet } from 'react-native';
+
+export default function Practical12() {
+  const scale = useRef(new Animated.Value(1)).current;
+
+  const playAnimation = () => {
+    scale.setValue(1);
+    Animated.sequence([
+      Animated.timing(scale, { toValue: 1.5, duration: 500, useNativeDriver: true }),
+      Animated.timing(scale, { toValue: 1, duration: 500, useNativeDriver: true }),
+    ]).start();
+  };
+
+  return (
+    <View style={styles.container}>
+      <Animated.View style={[styles.box, { transform: [{ scale }] }]}>
+        <Text style={styles.text}>Animate Me</Text>
+      </Animated.View>
+      <Button title="Play / Replay Animation" onPress={playAnimation} />
+    </View>
+  );
+}
+const styles = StyleSheet.create({
+  container: { flex: 1, justifyContent: 'center', alignItems: 'center', gap: 35 },
+  box: { width: 150, height: 100, backgroundColor: '#0f766e', alignItems: 'center', justifyContent: 'center', borderRadius: 12 },
+  text: { color: 'white', fontWeight: 'bold' },
+});
